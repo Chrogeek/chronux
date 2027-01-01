@@ -18,9 +18,17 @@
 Usage: chronux [OPTIONS] --output <OUTPUT>
 
 Options:
-  -i, --config <CONFIG>    动画配置输入。可以指定多个，按照出现在参数中的顺序拼接。
-  -o, --output <OUTPUT>    输出文件名。如果渲染到 PNG 序列（--encoder pngseq）则为 PNG 序列对应的目录名。
-  -w, --encoder <ENCODER>  指定输出方式。默认值为 PNG 序列（pngseq），也可以选择 ffmpeg（视频）、timeline（输出每个动画事件对应的时间，CSV 格式）, objects（仅输出对象列表）。
+  -i, --config <CONFIG>     动画配置输入。可以指定多个，按照出现在参数中的顺序拼接。
+  -o, --output <OUTPUT>     输出文件名。如果渲染到 PNG 序列（--encoder pngseq）则为 PNG 序列对应的目录名。
+  -w, --encoder <ENCODER>   [default: pngseq] [possible values: ffmpeg, pngseq, timeline, objects, query]
+                            指定输出方式。默认值为 PNG 序列（pngseq），也可以选择 ffmpeg（视频）、timeline（输出每个动画事件对应的时间，CSV 格式）、objects（仅输出对象列表）、query（仅输出 --time 参数指定时刻的可见对象列表）。
+  -t, --time <TIME>         指定一个时刻（单位为秒），供 --encoder query 使用。
+      --size <SIZE>         [default: 1920x1080]
+                            视频输出分辨率。
+      --fps <FPS>           [default: 30]
+                            视频输出帧率。
+      --start <TIME_START>  只输出从 <TIME_START> 秒处开始的画面。默认值为 0，表示片头不裁剪。
+      --end <TIME_END>      输出画面在 <TIME_END> 秒处截断。默认值为动画配置解析后得到的完整片长，即不截断。
 ```
 
 ### Chronux DSL 语法

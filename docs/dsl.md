@@ -1,6 +1,6 @@
 # Chronux DSL 语法简要说明
 
-**文档对应 Chronux 版本**：0.9
+**文档对应 Chronux 版本**：0.11
 
 ## **⚠注意**
 Chronux 仍处于持续的迭代过程中，随时可能引入 breaking change，本文档仅供参考。
@@ -107,12 +107,12 @@ Chronux 支持通过如下方式查找图元，它们可以用在事件的 `obje
 
 对于修剪路径（`trim-path` 和 `trim-path-out`）动画，还支持一种特殊的图元名称——联合路径，可以将多个路径捆绑在一起形成一个临时的路径组（复合路径）。语法如下：
 
-```bcnf
-path-group ::= atom | parallel | sequential
+```bnf
+path-group ::= atom | parallel | sequence
 
 parallel ::= '#par(' comma-separated-path-groups ')'
 
-sequential ::= '#seq(' comma-separated-path-groups ')'
+sequence ::= '#seq(' comma-separated-path-groups ')'
 
 atom ::= inkscape-label | svg-id
 
@@ -122,7 +122,7 @@ comma-separated-path-groups ::= 用逗号分隔的多个 path-group
 注意目前 Chronux 对于 `comma-separated-path-groups` 中出现多余逗号（包括空参数或者末尾的 trailing comma）没有进行特殊处理，因此目前不建议这样书写。
 
 * 对于 `parallel`，其中每个参数指定的路径将被**平行**地修剪：起始、结束时间均相同；通过 `parallel` 指定的复合路径的长度等于每个子路径的平均值；
-* 对于 `sequential`，其中每个参数指定的路径将被**首尾相接**作为一个长路径修剪，各个子路径将**按照长度比例分配**动画的时间；通过 `sequential` 指定的复合路径的长度等于每个子路径的长度之和。
+* 对于 `sequence`，其中每个参数指定的路径将被**首尾相接**作为一个长路径修剪，各个子路径将**按照长度比例分配**动画的时间；通过 `sequence` 指定的复合路径的长度等于每个子路径的长度之和。
 
 ## 事件声明语法
 
@@ -245,7 +245,7 @@ keyframes = [
   * 在任意时刻，镜头的参数变化都是连续且平滑的。
 * 在两个 `viewports` 各自时间段之间的间隙，镜头参数采用线性插值。
 
-## 资产管理、HUD、视频输出
+## 资产管理、HUD
 
 ```toml
 [input]
@@ -259,15 +259,14 @@ bgm = "背景音乐文件名"
 
 Chronux 总是假定 HUD 文件的宽度为 1920 像素，渲染时会缩放到正确的大小。
 
+## 视频输出
+
 ```toml
 [output]
-width = 3840
-height = 2160
-fps = 60
-background-color = "white"
-# time-start
-# time-end
+background-color = "视频画面背景色"
 ```
+
+从 0.11 版本开始，原本通过 DSL 的 `[output]` 表指定视频输出参数的语法被移除，现在需要通过命令行参数来指定输出，参见 [README](../README.md)。
 
 可以指定最终渲染视频的分辨率、帧率、背景颜色。
 
